@@ -119,6 +119,15 @@ func TestPinnedDirectivesReachTheDeliveredSlice(t *testing.T) {
 		t.Fatalf("push instruction not found; the ordering assertion would be vacuous:\n%s", out)
 	}
 
+	// Every assertion below is inside this loop, so an empty candidate set makes
+	// the test PASS while asserting nothing — and a self-disable that does not
+	// SKIP is invisible to skip censuses, to the run banner, and to any
+	// marker-based gate, because those turn a skip into a failure and there is
+	// no skip to turn. Assert the denominator first (jwe, si-64fu).
+	if len(pinnedStubBeads) == 0 {
+		t.Fatal("fixture population is empty; every assertion below would be skipped silently")
+	}
+
 	for _, want := range pinnedStubBeads {
 		at := strings.Index(out, want.ID)
 		switch {
