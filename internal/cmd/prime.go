@@ -531,6 +531,12 @@ func outputRoleContext(ctx RoleContext) (string, error) {
 	explain(true, "Session metadata: always included for seance discovery")
 	outputSessionMetadata(ctx)
 
+	// Standing directives go ABOVE the role formula, not after it. Only the
+	// first ~2KB of this output reaches the agent's context, and the formula's
+	// opening section tells the agent to `git push` — see prime_pinned.go.
+	explain(true, "Standing directives: pinned beads, emitted ahead of the formula (si-8rgr)")
+	outputPinnedDirectives(ctx, os.Stdout)
+
 	explain(true, fmt.Sprintf("Role context: detected role is %s", ctx.Role))
 	formula, err := outputPrimeContext(ctx)
 	if err != nil {
